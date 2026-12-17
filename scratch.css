@@ -174,6 +174,23 @@ ol ul {
     font-size: 0.9em;
 }
 
+/* the Tableau dashboard is 1448px wide, so this card gets extra width
+   and the script in scratch.html scales the dashboard down to fit */
+#parks {
+    width: min(1508px, 96vw);
+    margin-left: calc(50% - min(754px, 48vw));
+    box-sizing: border-box;
+}
+
+#vizWrap {
+    overflow: hidden;
+}
+
+#vizParks {
+    width: 1448px;
+    transform-origin: top left;
+}
+
 /* phones: stop the 7 nav links from spilling out of the 50px bar over the hero */
 @media (max-width: 760px) {
     #topnav {
