@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Résumé | Adam Maxfield</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root { --navy: #002e5d; --gold: #c9a227; }
+        .bg-navy { background-color: var(--navy); }
+        .text-gold { color: var(--gold); }
+        .resume h2 { color: var(--navy); border-bottom: 3px solid var(--gold); padding-bottom: .35rem; font-size: 1.35rem; }
+        .resume .role { font-weight: 600; }
+        .resume .dates { color: #6c757d; white-space: nowrap; }
+        @media print { nav, footer, .no-print { display: none !important; } }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-navy sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><img src="images/logo.png" alt="AM logo" width="32" height="32" class="me-2">Adam Maxfield</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="resume.html">Résumé</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="card border-0 shadow-sm resume mx-auto" style="max-width: 900px;">
+            <div class="card-body p-4 p-md-5">
+
+                <header class="text-center mb-4">
+                    <h1 class="fw-bold mb-1">Adam Maxfield</h1>
+                    <p class="text-secondary mb-2">Finance · BYU Marriott School of Business · Provo, UT</p>
+                    <button class="btn btn-outline-secondary btn-sm no-print" onclick="window.print()"><i class="bi bi-printer me-1"></i>Print</button>
+                </header>
+
+                <nav class="nav justify-content-center mb-4 no-print" aria-label="Résumé sections">
+                    <a class="nav-link" href="#education">Education</a>
+                    <a class="nav-link" href="#work">Experience</a>
+                    <a class="nav-link" href="#leadership">Leadership</a>
+                    <a class="nav-link" href="#skills">Skills</a>
+                </nav>
+
+                <section id="education" class="mb-4">
+                    <h2>Education</h2>
+                    <div class="d-flex justify-content-between flex-wrap">
+                        <div><span class="role">Brigham Young University, Marriott School of Business</span>, Provo, UT<br><em>Bachelor of Science in Finance</em></div>
+                        <div class="dates">Expected Apr 2028</div>
+                    </div>
+                    <ul class="mt-2 mb-0">
+                        <li>Major GPA: 3.80 / 4.00 · Cumulative GPA: 3.65 / 4.00 · ACT: 31 (95th percentile)</li>
+                        <li>Teaching Assistant: Finance 201 (Principles of Finance)</li>
+                        <li>Clubs: Investment Banking Association, Private Equity and Venture Capital Association, AI in Business</li>
+                    </ul>
+                </section>
+
+                <section id="work" class="mb-4">
+                    <h2>Experience</h2>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between flex-wrap">
+                            <div><span class="role">Ducera Partners</span>, San Francisco, CA</div>
+                            <div class="dates">Jun 2027</div>
+                        </div>
+                        <em>Incoming Summer Analyst</em>
+                        <ul class="mb-0">
+                            <li>2027 San Francisco Mergers &amp; Acquisitions Summer Analyst</li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between flex-wrap">
+                            <div><span class="role">Sorenson Capital</span>, Lehi, UT</div>
+                            <div class="dates">Sep 2026 – Present</div>
+                        </div>
+                        <em>Growth Equity Analyst (venture capital firm, $1.6B AUM)</em>
+                        <ul class="mb-0">
+                            <li>Built a bottoms-up TAM/SAM model (~$11B / ~$700M) for the lien and notice management software market using NAICS data</li>
+                            <li>Analyze historical financials, industry dynamics and pitch materials of prospective targets to build internal investment decks</li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between flex-wrap">
+                            <div><span class="role">PDQ</span>, Salt Lake City, UT</div>
+                            <div class="dates">Jun – Sep 2026</div>
+                        </div>
+                        <em>Corporate Development Intern (endpoint management software, backed by TA Associates and Berkshire Partners)</em>
+                        <ul class="mb-0">
+                            <li>Sourced 124 acquisition opportunities across endpoint management sub-industries, growing the existing CRM by 37%</li>
+                            <li>Helped prepare internal decks for board, management and company-wide presentations</li>
+                        </ul>
+                        <p class="mb-1 mt-2 small fw-semibold text-secondary">Selected transaction: Acquisition of Unthread (AI-native ITSM SaaS)</p>
+                        <ul class="mb-0">
+                            <li>Ran a customer cube and generated 73 retention outputs based on firmographics to assess acquisition fit</li>
+                            <li>Built and owned a 10-tab operating P&amp;L model with standalone and cross-sell ARR and opex builds</li>
+                            <li>Built 20 of 52 board deck slides covering company overview, ARR segmentation, retention and pricing</li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between flex-wrap">
+                            <div><span class="role">Ollin Ventures</span>, Provo, UT</div>
+                            <div class="dates">Jan – Apr 2026</div>
+                        </div>
+                        <em>Venture Analyst Intern (early-stage venture capital firm)</em>
+                        <ul class="mb-0">
+                            <li>Led founder outreach and conducted 25+ diligence calls to assess fit with the fund's investment thesis</li>
+                            <li>Prepared 3 in-depth investment memos covering company overview, market dynamics and exit scenarios</li>
+                        </ul>
+                        <p class="mb-1 mt-2 small fw-semibold text-secondary">Selected transaction: Lucidity $100K pre-seed investment (structured data AI)</p>
+                        <ul class="mb-0">
+                            <li>Ran the founder diligence call on product, customer traction and go-to-market strategy</li>
+                            <li>Wrote a 12-page investment memo on the team, market, product, risks and exit scenarios</li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between flex-wrap">
+                            <div><span class="role">Concordia Capital</span>, New York, NY</div>
+                            <div class="dates">May – Sep 2025</div>
+                        </div>
+                        <em>Investment Banking Analyst Intern (lower-middle market investment bank)</em>
+                        <ul class="mb-0">
+                            <li>Supported preparation of 4 CIMs for capital raise and sell-side mandates for B2B SaaS companies</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="leadership" class="mb-4">
+                    <h2>Leadership &amp; Service</h2>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between flex-wrap">
+                            <div><span class="role">BYU Finance Society</span>, Provo, UT</div>
+                            <div class="dates">Sep 2026 – Present</div>
+                        </div>
+                        <em>Vice President of Communications</em>
+                        <ul class="mb-0">
+                            <li>Send weekly email announcements to 2,400+ members and manage the society inbox</li>
+                            <li>Hold 4 one-on-one meetings each week advising students on admission to the Finance program</li>
+                        </ul>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between flex-wrap">
+                            <div><span class="role">The Church of Jesus Christ of Latter-day Saints</span>, Santiago, Chile</div>
+                            <div class="dates">Jun 2022 – Jun 2024</div>
+                        </div>
+                        <em>Volunteer Representative</em>
+                        <ul class="mb-0">
+                            <li>Supervised and trained 180+ representatives through workshops and training sessions</li>
+                            <li>Coordinated bi-monthly relocations and leadership reorganization for 180+ representatives</li>
+                            <li>Taught free English classes to groups of 10–20 community members</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="skills">
+                    <h2>Awards, Skills &amp; Interests</h2>
+                    <ul class="mb-0">
+                        <li><strong>Awards:</strong> Eagle Scout (led 20+ participants installing 800+ plants on a local hillside)</li>
+                        <li><strong>Skills:</strong> Financial modeling (DCF, comparable companies, operating models), market sizing, investment memos, HTML, CSS and Bootstrap</li>
+                        <li><strong>Languages:</strong> Spanish (limited working proficiency)</li>
+                        <li><strong>Hiking &amp; backpacking:</strong> Summited Mt. Whitney (14,505 ft), Mt. Langley (14,032 ft) and Half Dome (8,839 ft)</li>
+                        <li><strong>Baking:</strong> Sold seasonal baked goods generating $12,000 to fund a humanitarian trip to Lima, Peru</li>
+                        <li><strong>Sports:</strong> BYU and Steelers football, rugby, fishing, pickleball, fantasy football, March Madness</li>
+                    </ul>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-navy text-white-50 py-4 text-center">
+        <div class="container">© 2026 Adam Maxfield · Provo, Utah</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
