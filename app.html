@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beat the Market | Trading Simulator</title>
+    <style>
+        :root {
+            --bg: #0d1b2a; --panel: #15283d; --line: #24405f;
+            --text: #e8eef5; --muted: #9fb3c8; --gold: #c9a227;
+            --up: #2ecc71; --down: #ff6b6b;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); }
+        a { color: var(--gold); }
+        header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+        header h1 { margin: 0; font-size: 1.4rem; }
+        header h1 span { color: var(--gold); }
+        .wrap { max-width: 1150px; margin: 0 auto; padding: 20px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .stat, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+        .stat .label { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+        .stat .value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+        .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; }
+        @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+        h2 { font-size: 1rem; margin: 0 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+        canvas { width: 100%; height: 260px; display: block; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--line); }
+        th:first-child, td:first-child { text-align: left; }
+        th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+        tr.stock { cursor: pointer; }
+        tr.stock:hover, tr.stock.selected { background: #1d3550; }
+        .up { color: var(--up); } .down { color: var(--down); }
+        button { font: inherit; border: 0; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-weight: 600; }
+        .buy { background: var(--up); color: #062b16; }
+        .sell { background: var(--down); color: #3a0707; }
+        .primary { background: var(--gold); color: #1a1400; padding: 10px 18px; font-size: 1rem; }
+        .ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+        button:disabled { opacity: .4; cursor: not-allowed; }
+        input[type=number] { width: 60px; padding: 5px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+        #news { list-style: none; margin: 0; padding: 0; max-height: 230px; overflow-y: auto; }
+        #news li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+        #news .day { color: var(--muted); font-size: .8rem; margin-right: 6px; }
+        .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0; }
+        .legend { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+        .legend b { display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin: 0 4px 0 10px; }
+        #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #1a1400; padding: 10px 18px; border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .3s; pointer-events: none; }
+        #overlay { position: fixed; inset: 0; background: rgba(5, 12, 20, .85); display: none; align-items: center; justify-content: center; padding: 20px; }
+        #overlay .panel { max-width: 460px; text-align: center; }
+        #overlay h2 { font-size: 1.6rem; color: var(--text); text-transform: none; letter-spacing: 0; }
+        .grade { font-size: 4rem; font-weight: 800; color: var(--gold); margin: 8px 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📈 Beat the <span>Market</span></h1>
+    <nav><a href="scratch.html">← Back to my scratch page</a> · <a href="index.html">Home</a></nav>
+</header>
+
+<div class="wrap">
+    <p style="color: var(--muted); margin-top: 0;">
+        You have <strong>$10,000</strong> and <strong>30 trading days</strong>. Read the news, buy and sell,
+        and try to finish ahead of the market index. Click a stock to see its chart.
+    </p>
+
+    <div class="stats">
+        <div class="stat"><div class="label">Day</div><div class="value" id="dayStat">1 / 30</div></div>
+        <div class="stat"><div class="label">Cash</div><div class="value" id="cashStat">$10,000</div></div>
+        <div class="stat"><div class="label">Portfolio value</div><div class="value" id="valueStat">$10,000</div></div>
+        <div class="stat"><div class="label">You vs. market</div><div class="value" id="vsStat">+0.0%</div></div>
+    </div>
+
+    <div class="grid">
+        <div class="panel">
+            <h2 id="chartTitle">Price chart</h2>
+            <canvas id="priceChart"></canvas>
+            <div class="legend" id="priceLegend"></div>
+        </div>
+        <div class="panel">
+            <h2>Market news</h2>
+            <ul id="news"></ul>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="primary" id="nextBtn">Next day ▶</button>
+        <button class="ghost" id="ffBtn">Skip 5 days ⏩</button>
+        <button class="ghost" id="resetBtn">Restart</button>
+    </div>
+
+    <div class="panel">
+        <h2>Stocks</h2>
+        <table>
+            <thead>
+                <tr><th>Company</th><th>Price</th><th>Today</th><th>Shares</th><th>Position</th><th>Trade</th></tr>
+            </thead>
+            <tbody id="stockTable"></tbody>
+        </table>
+    </div>
+
+    <div class="panel" style="margin-top: 16px;">
+        <h2>You vs. the market</h2>
+        <canvas id="perfChart"></canvas>
+        <div class="legend"><b style="background: var(--gold)"></b>Your portfolio<b style="background: var(--muted)"></b>Market index (buy and hold)</div>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<div id="overlay">
+    <div class="panel">
+        <h2 id="endTitle">Game over</h2>
+        <div class="grade" id="endGrade">A</div>
+        <p id="endText"></p>
+        <button class="primary" onclick="resetGame()">Play again</button>
+    </div>
+</div>
+
+<script>
+const START_CASH = 10000;
+const DAYS = 30;
+const HISTORY = 15; // days of price history shown before day 1
+
+// Each company has its own personality: drift = average daily trend, vol = how jumpy it is
+const COMPANIES = [
+    { ticker: "NIMB", name: "Nimbus Cloud",  sector: "tech",    start: 84,  drift: 0.002,  vol: 0.035, color: "#4ea8de" },
+    { ticker: "GRNT", name: "Granite Bank",  sector: "banking", start: 52,  drift: 0.0008, vol: 0.015, color: "#c9a227" },
+    { ticker: "SOLR", name: "Solace Energy", sector: "energy",  start: 31,  drift: 0.001,  vol: 0.045, color: "#f4a261" },
+    { ticker: "MAPL", name: "Maple Foods",   sector: "food",    start: 118, drift: 0.0005, vol: 0.010, color: "#9b5de5" },
+    { ticker: "ROVR", name: "Rover Robotics", sector: "tech",   start: 19,  drift: 0.0015, vol: 0.060, color: "#2ec4b6" }
+];
+
+// News headlines: {} is replaced by the company name. impact = price move that day
+const GOOD_NEWS = [
+    ["{} beats earnings expectations", 0.08],
+    ["Analysts upgrade {} to Buy", 0.05],
+    ["{} announces a big new contract", 0.10],
+    ["{} launches a hit new product", 0.07],
+    ["Rumor: {} is an acquisition target", 0.12]
+];
+const BAD_NEWS = [
+    ["{} misses earnings expectations", -0.09],
+    ["{} CEO unexpectedly resigns", -0.07],
+    ["Regulators open an investigation into {}", -0.10],
+    ["Analysts downgrade {} to Sell", -0.05],
+    ["{} recalls a major product", -0.08]
+];
+const MACRO_NEWS = [
+    ["The Fed cuts interest rates. Markets cheer!", 0.025],
+    ["Strong jobs report lifts stocks", 0.015],
+    ["Inflation comes in hotter than expected", -0.02],
+    ["Recession fears hit Wall Street", -0.03]
+];
+
+let state;
+
+// Normal-ish random number (Box-Muller) for realistic daily moves
+function randn() {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const money = n => (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = n => (n >= 0 ? "+" : "") + (n * 100).toFixed(1) + "%";
+
+function resetGame() {
+    state = {
+        day: 1,
+        cash: START_CASH,
+        selected: "NIMB",
+        stocks: COMPANIES.map(c => ({ ...c, prices: [c.start], shares: 0 })),
+        portfolio: [START_CASH],
+        index: [START_CASH],
+        news: []
+    };
+    // Build some fake history so the charts are not empty on day 1
+    for (let i = 0; i < HISTORY; i++) movePrices(null, true);
+    state.stocks.forEach(s => s.indexBase = s.prices[s.prices.length - 1]);
+    addNews(1, "📣 The market is open! You have $10,000 to invest.");
+    document.getElementById("overlay").style.display = "none";
+    render();
+}
+
+// Move every price one day forward. Optional news event pushes a stock (or the whole market)
+function movePrices(event, quiet) {
+    const macro = event && event.macro ? event.impact : 0;
+    state.stocks.forEach(s => {
+        const last = s.prices[s.prices.length - 1];
+        let change = s.drift + s.vol * randn() + macro;
+        if (event && event.ticker === s.ticker) change += event.impact;
+        s.prices.push(Math.max(1, +(last * (1 + change)).toFixed(2)));
+    });
+}
+
+function makeEvent() {
+    const roll = Math.random();
+    if (roll < 0.15) {
+        const [text, impact] = pick(MACRO_NEWS);
+        return { macro: true, impact, text: "🌎 " + text };
+    }
+    if (roll < 0.65) {
+        const s = pick(state.stocks);
+        const good = Math.random() < 0.5;
+        const [text, impact] = pick(good ? GOOD_NEWS : BAD_NEWS);
+        return { ticker: s.ticker, impact, text: (good ? "🟢 " : "🔴 ") + text.replace("{}", `${s.name} (${s.ticker})`) };
+    }
+    return null; // quiet day
+}
+
+function nextDay() {
+    if (state.day >= DAYS) return;
+    state.day++;
+    const event = makeEvent();
+    movePrices(event);
+    addNews(state.day, event ? event.text : "😴 A quiet day on Wall Street.");
+    state.portfolio.push(portfolioValue());
+    // Index = $10,000 spread evenly across all stocks on day 1 and never touched
+    const idx = state.stocks.reduce((sum, s) => sum + (START_CASH / state.stocks.length) * (current(s) / s.indexBase), 0);
+    state.index.push(idx);
+    render();
+    if (state.day === DAYS) endGame();
+}
+
+const current = s => s.prices[s.prices.length - 1];
+const previous = s => s.prices[s.prices.length - 2];
+const portfolioValue = () => state.cash + state.stocks.reduce((sum, s) => sum + s.shares * current(s), 0);
+
+function trade(ticker, side) {
+    if (state.day >= DAYS) return;
+    const s = state.stocks.find(x => x.ticker === ticker);
+    const qty = Math.floor(+document.getElementById("qty-" + ticker).value);
+    if (!qty || qty < 1) return toast("Enter how many shares");
+    const price = current(s);
+    if (side === "buy") {
+        if (qty * price > state.cash) return toast(`Not enough cash. You can afford ${Math.floor(state.cash / price)} shares.`);
+        state.cash -= qty * price;
+        s.shares += qty;
+        toast(`Bought ${qty} ${ticker} at ${money(price)}`);
+    } else {
+        if (qty > s.shares) return toast(`You only own ${s.shares} shares of ${ticker}`);
+        state.cash += qty * price;
+        s.shares -= qty;
+        toast(`Sold ${qty} ${ticker} at ${money(price)}`);
+    }
+    state.portfolio[state.portfolio.length - 1] = portfolioValue();
+    render();
+}
+
+function addNews(day, text) {
+    state.news.unshift({ day, text });
+}
+
+let toastTimer;
+function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.opacity = 1;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.style.opacity = 0, 1800);
+}
+
+function render() {
+    const value = portfolioValue();
+    const ret = value / START_CASH - 1;
+    const mkt = state.index[state.index.length - 1] / START_CASH - 1;
+    document.getElementById("dayStat").textContent = `${state.day} / ${DAYS}`;
+    document.getElementById("cashStat").textContent = money(state.cash);
+    const vEl = document.getElementById("valueStat");
+    vEl.textContent = money(value);
+    vEl.className = "value " + (ret >= 0 ? "up" : "down");
+    const vs = document.getElementById("vsStat");
+    vs.textContent = pct(ret - mkt);
+    vs.className = "value " + (ret - mkt >= 0 ? "up" : "down");
+
+    document.getElementById("stockTable").innerHTML = state.stocks.map(s => {
+        const chg = current(s) / previous(s) - 1;
+        return `<tr class="stock ${s.ticker === state.selected ? "selected" : ""}" onclick="selectStock('${s.ticker}', event)">
+            <td><strong style="color:${s.color}">${s.ticker}</strong> ${s.name}</td>
+            <td>${money(current(s))}</td>
+            <td class="${chg >= 0 ? "up" : "down"}">${pct(chg)}</td>
+            <td>${s.shares}</td>
+            <td>${money(s.shares * current(s))}</td>
+            <td style="white-space:nowrap">
+                <input type="number" min="1" value="10" id="qty-${s.ticker}" onclick="event.stopPropagation()">
+                <button class="buy" onclick="event.stopPropagation(); trade('${s.ticker}','buy')">Buy</button>
+                <button class="sell" onclick="event.stopPropagation(); trade('${s.ticker}','sell')" ${s.shares ? "" : "disabled"}>Sell</button>
+            </td></tr>`;
+    }).join("");
+
+    document.getElementById("news").innerHTML = state.news
+        .map(n => `<li><span class="day">Day ${n.day}</span>${n.text}</li>`).join("");
+
+    const sel = state.stocks.find(s => s.ticker === state.selected);
+    document.getElementById("chartTitle").textContent = `${sel.name} (${sel.ticker})`;
+    document.getElementById("priceLegend").textContent = `Shaded area = before you started trading · Current price ${money(current(sel))}`;
+    drawChart("priceChart", [{ data: sel.prices, color: sel.color }], HISTORY, true);
+    drawChart("perfChart", [
+        { data: state.index, color: "#9fb3c8" },
+        { data: state.portfolio, color: "#c9a227" }
+    ], 0, false, DAYS);
+
+    document.getElementById("nextBtn").disabled = state.day >= DAYS;
+    document.getElementById("ffBtn").disabled = state.day >= DAYS;
+}
+
+function selectStock(ticker) {
+    state.selected = ticker;
+    render();
+}
+
+// Simple line chart drawn on a <canvas>
+function drawChart(id, series, shadeUntil, fill, fixedLength) {
+    const canvas = document.getElementById(id);
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const pad = { l: 60, r: 10, t: 10, b: 20 };
+    const all = series.flatMap(s => s.data);
+    let min = Math.min(...all), max = Math.max(...all);
+    const spread = (max - min) || max * 0.05;
+    min -= spread * 0.1; max += spread * 0.1;
+    const n = fixedLength || Math.max(...series.map(s => s.data.length));
+    const x = i => pad.l + (i / Math.max(1, n - 1)) * (w - pad.l - pad.r);
+    const y = v => pad.t + (1 - (v - min) / (max - min)) * (h - pad.t - pad.b);
+
+    // grid and labels
+    ctx.strokeStyle = "#24405f"; ctx.fillStyle = "#9fb3c8"; ctx.font = "11px Segoe UI, Arial";
+    for (let i = 0; i <= 4; i++) {
+        const v = min + (max - min) * i / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, y(v)); ctx.lineTo(w - pad.r, y(v)); ctx.stroke();
+        ctx.fillText(money(v).replace(".00", ""), 4, y(v) + 4);
+    }
+    if (shadeUntil) {
+        ctx.fillStyle = "rgba(159,179,200,0.07)";
+        ctx.fillRect(pad.l, pad.t, x(shadeUntil) - pad.l, h - pad.t - pad.b);
+    }
+    series.forEach(s => {
+        ctx.beginPath();
+        s.data.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)));
+        ctx.strokeStyle = s.color; ctx.lineWidth = 2.5; ctx.stroke();
+        if (fill) {
+            ctx.lineTo(x(s.data.length - 1), h - pad.b); ctx.lineTo(x(0), h - pad.b); ctx.closePath();
+            ctx.fillStyle = s.color + "22"; ctx.fill();
+        }
+    });
+}
+
+function endGame() {
+    const ret = portfolioValue() / START_CASH - 1;
+    const mkt = state.index[state.index.length - 1] / START_CASH - 1;
+    const diff = ret - mkt;
+    const grade = diff > 0.10 ? "A+" : diff > 0.05 ? "A" : diff > 0 ? "B" : diff > -0.05 ? "C" : "D";
+    const msg = diff > 0.05 ? "Wall Street is calling. You crushed the market!"
+        : diff > 0 ? "Nice work: you beat the market."
+        : diff > -0.05 ? "Close! Most professional fund managers don't beat the index either."
+        : "Ouch. Maybe stick to index funds.";
+    document.getElementById("endTitle").textContent = msg;
+    document.getElementById("endGrade").textContent = grade;
+    document.getElementById("endText").innerHTML =
+        `Your return: <strong class="${ret >= 0 ? "up" : "down"}">${pct(ret)}</strong><br>` +
+        `Market return: <strong class="${mkt >= 0 ? "up" : "down"}">${pct(mkt)}</strong><br>` +
+        `Final value: <strong>${money(portfolioValue())}</strong>`;
+    document.getElementById("overlay").style.display = "flex";
+}
+
+document.getElementById("nextBtn").onclick = nextDay;
+document.getElementById("ffBtn").onclick = () => { for (let i = 0; i < 5 && state.day < DAYS; i++) nextDay(); };
+document.getElementById("resetBtn").onclick = resetGame;
+window.addEventListener("resize", render);
+resetGame();
+</script>
+</body>
+</html>
