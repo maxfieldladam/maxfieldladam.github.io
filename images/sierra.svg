@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c28b"/>
+      <stop offset="0.6" stop-color="#f3e3c3"/>
+      <stop offset="1" stop-color="#e9efe4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#sky)"/>
+  <circle cx="610" cy="120" r="46" fill="#fbe3a1"/>
+  <!-- far range -->
+  <polygon points="0,300 90,210 150,250 230,150 300,230 360,190 430,120 470,150 520,95 560,140 620,170 700,130 800,210 800,400 0,400" fill="#9bb0b8"/>
+  <!-- snow caps -->
+  <polygon points="430,120 452,135 440,140 470,150 460,132" fill="#ffffff" opacity="0.9"/>
+  <polygon points="520,95 540,118 528,116 512,108" fill="#ffffff" opacity="0.9"/>
+  <!-- mid range -->
+  <polygon points="0,330 120,250 200,300 290,230 380,290 460,240 560,300 650,250 800,310 800,400 0,400" fill="#5f7d6e"/>
+  <!-- pines -->
+  <g fill="#2f4a3c">
+    <polygon points="60,360 75,310 90,360"/>
+    <polygon points="95,365 112,300 129,365"/>
+    <polygon points="660,360 676,305 692,360"/>
+    <polygon points="700,368 718,298 736,368"/>
+    <polygon points="740,362 754,318 768,362"/>
+  </g>
+  <!-- trail -->
+  <path d="M260 400 C 320 360, 420 360, 380 330 S 470 300, 520 290" stroke="#d9c29c" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <rect y="360" width="800" height="40" fill="#2f4a3c"/>
+</svg>
