@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Backpacking | Adam Maxfield</title>
+    <link rel="stylesheet" href="scratch.css">
+</head>
+<body id="top">
+
+    <!-- nav bar -->
+    <div id="topnav">
+        <a href="index.html">Home</a>
+        <a href="resume.html">Résumé</a>
+        <a href="app.html">Trading Sim App</a>
+        <a href="#summits">Summits</a>
+        <a href="#gear">Gear</a>
+        <a href="#video">Video</a>
+        <a href="#parks">Parks Data</a>
+    </div>
+
+    <!-- header picture -->
+    <div id="hero">
+        <div id="hero-text">
+            <h1>Backpacking the Sierra</h1>
+            <p>Why I spend my free time hiking up big mountains</p>
+        </div>
+    </div>
+
+    <div id="content">
+
+        <div class="section">
+            <h2>Why I love backpacking</h2>
+            <p>
+                When I'm not building financial models, you can usually find me on a trail. Backpacking is the
+                best way I know to unplug: no email, no spreadsheets, just a heavy pack, a map, and a summit
+                to aim for. My favorite trips have been in California, especially in the Sierra Nevada and
+                Yosemite.
+            </p>
+            <p>Jump to: <a href="#summits">My summits</a> | <a href="#gear">How I prep</a> | <a href="#video">Video</a> | <a href="#parks">National parks data</a></p>
+        </div>
+
+        <!-- summit boxes -->
+        <div class="section" id="summits">
+            <h2>Summits I've climbed</h2>
+            <div class="summit">
+                <h3>Mt. Whitney</h3>
+                <div class="elevation">14,505 ft</div>
+                <p>The tallest peak in the lower 48 states. The main trail is about 22 miles round trip with
+                    over 6,000 feet of climbing.</p>
+            </div>
+            <div class="summit">
+                <h3>Half Dome</h3>
+                <div class="elevation">8,839 ft</div>
+                <p>Yosemite's most famous hike. The last stretch goes straight up the granite on steel cables,
+                    and the view from the top is worth every step.</p>
+            </div>
+            <p style="clear: both; padding-top: 12px;">I've also summited <strong>Mt. Langley (14,032 ft)</strong>, another Sierra fourteener just south of Whitney.</p>
+        </div>
+
+        <!-- ordered list with unordered lists inside it -->
+        <div class="section" id="gear">
+            <h2>How I prepare for a big hike</h2>
+            <ol>
+                <li>Get the permit
+                    <ul>
+                        <li>Mt. Whitney and Half Dome both use a permit lottery</li>
+                        <li>Apply early and have backup dates</li>
+                    </ul>
+                </li>
+                <li>Train and acclimate
+                    <ul>
+                        <li>Do practice hikes with a loaded pack</li>
+                        <li>Spend a night at elevation before a 14er</li>
+                    </ul>
+                </li>
+                <li>Pack the essentials
+                    <ul>
+                        <li>Water filter and at least 3 liters of water</li>
+                        <li>Layers, a headlamp, and sun protection</li>
+                        <li>Plenty of snacks (more than you think)</li>
+                    </ul>
+                </li>
+                <li>Start early. On summit day I'm usually on the trail before sunrise.</li>
+            </ol>
+            <img class="picture" src="images/sierra.svg" alt="Illustration of the Sierra Nevada mountains at sunrise">
+            <p class="caption">The Sierra Nevada at sunrise</p>
+        </div>
+
+        <!-- embedded youtube video -->
+        <div class="section video-box" id="video">
+            <h2>See the Mt. Whitney trail</h2>
+            <p>This video shows what the hike up Mt. Whitney looks like from the trailhead to the summit.</p>
+            <iframe src="https://www.youtube.com/embed/U0Cd8jbj5zg" title="Mt Whitney: Hiking the Tallest Mountain in the USA (Outside Alaska)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <p class="caption">Video by California Through My Lens</p>
+        </div>
+
+        <!-- embedded tableau viz -->
+        <div class="section" id="parks">
+            <h2>Visitors to the national parks</h2>
+            <p>Yosemite is one of the most visited national parks in the country. Hover over and click the
+                dashboard below to explore how many people visit each park.</p>
+            <div class="tableauPlaceholder" id="vizParks" style="position: relative">
+                <object class="tableauViz" style="display:none;">
+                    <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+                    <param name="embed_code_version" value="3">
+                    <param name="site_root" value="">
+                    <param name="name" value="NationalParksVisitation_17001480862160/VisitorstotheNationalParks">
+                    <param name="tabs" value="no">
+                    <param name="toolbar" value="yes">
+                    <param name="language" value="en-US">
+                </object>
+            </div>
+            <script>
+                var divElement = document.getElementById('vizParks');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                vizElement.style.width = '100%';
+                vizElement.style.height = '650px';
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+            <p class="caption">Dashboard by Alex McDaniel on Tableau Public</p>
+        </div>
+
+        <!-- links to my other pages -->
+        <div class="section" id="more-links">
+            <h2>More of my site</h2>
+            <a href="index.html">Professional home page</a>
+            <a href="resume.html">My résumé</a>
+            <a href="app.html">Play my trading simulator</a>
+        </div>
+
+        <p style="text-align: center;"><a href="#top">Back to top</a></p>
+    </div>
+
+    <div id="footer">Adam Maxfield 2026</div>
+
+</body>
+</html>
