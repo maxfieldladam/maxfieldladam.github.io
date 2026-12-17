@@ -100,6 +100,7 @@
             <h2>Visitors to the national parks</h2>
             <p>Yosemite is one of the most visited national parks in the country. Hover over and click the
                 dashboard below to explore how many people visit each park.</p>
+            <div id="vizWrap">
             <div class="tableauPlaceholder" id="vizParks" style="position: relative">
                 <object class="tableauViz" style="display:none;">
                     <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
@@ -111,14 +112,25 @@
                     <param name="language" value="en-US">
                 </object>
             </div>
+            </div>
             <script>
                 var divElement = document.getElementById('vizParks');
                 var vizElement = divElement.getElementsByTagName('object')[0];
-                vizElement.style.width = '100%';
-                vizElement.style.height = '650px';
+                vizElement.style.width = '1448px';
+                vizElement.style.height = '1100px';
                 var scriptElement = document.createElement('script');
                 scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
                 vizElement.parentNode.insertBefore(scriptElement, vizElement);
+
+                // shrink the 1448px-wide dashboard so it fits the card without being cut off
+                function fitViz() {
+                    var wrap = document.getElementById('vizWrap');
+                    var scale = Math.min(1, wrap.clientWidth / 1448);
+                    divElement.style.transform = 'scale(' + scale + ')';
+                    wrap.style.height = (1100 * scale) + 'px';
+                }
+                fitViz();
+                window.addEventListener('resize', fitViz);
             </script>
             <p class="caption">Dashboard by Alex McDaniel on Tableau Public</p>
         </div>
