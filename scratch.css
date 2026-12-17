@@ -1,0 +1,207 @@
+/* scratch.css - my from-scratch stylesheet for the backpacking page */
+
+/* keep anchor jumps from hiding headings under the fixed nav */
+html {
+    scroll-padding-top: 60px;
+    scroll-behavior: smooth;
+}
+
+/* whole page */
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2b2b2b;
+    background-color: #eef2ea;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #2f4a3c;
+}
+
+a {
+    color: #b5541c;
+}
+
+a:hover {
+    color: #2f4a3c;
+}
+
+/* fixed nav bar across the top */
+#topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background-color: #2f4a3c;
+    z-index: 10;
+}
+
+#topnav a {
+    display: inline-block;
+    line-height: 50px;
+    padding: 0 16px;
+    color: #f3e3c3;
+    text-decoration: none;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+#topnav a:hover {
+    background-color: #b5541c;
+    color: white;
+}
+
+/* big header picture with the title on top of it */
+#hero {
+    position: relative;
+    margin-top: 50px;
+    height: 360px;
+    background-image: url("images/sierra.svg");
+    background-size: cover;
+    background-position: center bottom;
+}
+
+#hero-text {
+    position: absolute;
+    left: 40px;
+    bottom: 60px;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 14px 24px;
+    border-left: 6px solid #b5541c;
+}
+
+#hero-text h1 {
+    margin: 0;
+    font-size: 2.4em;
+}
+
+#hero-text p {
+    margin: 0;
+    color: #555555;
+}
+
+/* main content column */
+#content {
+    width: 80%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+/* each section is a white card */
+.section {
+    background-color: white;
+    padding: 20px 30px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* two side-by-side summit boxes */
+#summits {
+    overflow: auto;
+}
+
+.summit {
+    float: left;
+    width: 46%;
+    margin-right: 4%;
+    padding: 12px;
+    background-color: #f3e3c3;
+    border-top: 5px solid #2f4a3c;
+    box-sizing: border-box;
+}
+
+/* second summit box has no right margin (last-child never matched, the <p> comes after it) */
+.summit + .summit {
+    margin-right: 0;
+}
+
+.summit .elevation {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #b5541c;
+}
+
+/* nested gear list */
+ol li {
+    margin-bottom: 6px;
+}
+
+ol ul {
+    color: #555555;
+}
+
+/* video and tableau boxes */
+.video-box iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+}
+
+.picture {
+    width: 100%;
+    border-radius: 6px;
+}
+
+.caption {
+    text-align: center;
+    font-style: italic;
+    color: #666666;
+}
+
+/* links out to my other pages */
+#more-links a {
+    display: inline-block;
+    margin: 6px 10px 6px 0;
+    padding: 10px 16px;
+    background-color: #2f4a3c;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+#more-links a:hover {
+    background-color: #b5541c;
+}
+
+#footer {
+    text-align: center;
+    padding: 20px;
+    color: #555555;
+    font-size: 0.9em;
+}
+
+/* phones: stop the 7 nav links from spilling out of the 50px bar over the hero */
+@media (max-width: 760px) {
+    #topnav {
+        position: static;
+        height: auto;
+    }
+    #topnav a {
+        line-height: 40px;
+        padding: 0 10px;
+    }
+    #hero {
+        margin-top: 0;
+        height: 260px;
+    }
+    #hero-text {
+        left: 15px;
+        right: 15px;
+        bottom: 20px;
+    }
+    #hero-text h1 {
+        font-size: 1.7em;
+    }
+    #content {
+        width: 92%;
+    }
+    .summit {
+        float: none;
+        width: 100%;
+        margin: 0 0 12px 0;
+    }
+}
